@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trijayastell.my.id/sitemap.xml

@@ -1,0 +1,3216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Panel - TRIJAYA STELL</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    /* CSS yang ada tetap dipertahankan */
+    :root {
+        --primary: #3498db;
+        --primary-dark: #2980b9;
+        --secondary: #2c3e50;
+        --success: #27ae60;
+        --danger: #e74c3c;
+        --warning: #f39c12;
+        --light: #f8f9fa;
+        --dark: #343a40;
+        --gray: #6c757d;
+        --border: #dee2e6;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --radius: 8px;
+        --transition: all 0.3s ease;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+        background-color: #f5f7fa;
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        overflow-x: hidden;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: linear-gradient(135deg, var(--secondary), #1a2530);
+        color: white;
+        height: 100vh;
+        position: fixed;
+        z-index: 100;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .sidebar-header {
+        padding: 25px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+    }
+    
+    .sidebar-header h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+    
+    .sidebar-menu {
+        padding: 30px 0;
+        flex: 1;
+    }
+    
+    .menu-item {
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        cursor: pointer;
+        transition: var(--transition);
+        border-left: 4px solid transparent;
+        font-size: 1.1rem;
+    }
+    
+    .menu-item:hover, .menu-item.active {
+        background: rgba(255, 255, 255, 0.1);
+        border-left: 4px solid var(--primary);
+    }
+    
+    .menu-item i {
+        width: 24px;
+        text-align: center;
+    }
+    
+    .logout-section {
+        padding: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        min-height: 100vh;
+        transition: var(--transition);
+        width: 100%;
+    }
+    
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 30px;
+        background: white;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 99;
+    }
+    
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+    
+    .content {
+        padding: 30px;
+    }
+    
+    .card {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .card-title {
+        font-size: 1.5rem;
+        color: var(--secondary);
+        font-weight: 600;
+    }
+    
+    .card-body {
+        padding: 25px;
+    }
+    
+    .welcome-section {
+        text-align: center;
+        padding: 50px 20px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .welcome-section i {
+        font-size: 4rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+    
+    .welcome-section h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: var(--secondary);
+    }
+    
+    .welcome-section p {
+        font-size: 1.2rem;
+        color: var(--gray);
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+    
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 25px;
+        text-align: center;
+        transition: var(--transition);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .stat-card i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .stat-card .number {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    
+    .stat-card .label {
+        font-size: 1.1rem;
+        color: var(--gray);
+    }
+    
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 25px;
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: var(--transition);
+        gap: 8px;
+    }
+    
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+    
+    .btn-success {
+        background: var(--success);
+        color: white;
+    }
+    
+    .btn-danger {
+        background: var(--danger);
+        color: white;
+    }
+    
+    .btn-warning {
+        background: var(--warning);
+        color: white;
+    }
+    
+    .btn-sm {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-add {
+        background: var(--success);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+    }
+    
+    .btn-add:hover {
+        transform: scale(1.1) rotate(90deg);
+        box-shadow: 0 6px 15px rgba(39, 174, 96, 0.4);
+    }
+    
+    /* Form Styles */
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--secondary);
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+    
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+    
+    .specs-group {
+        border: 1px solid var(--border);
+        padding: 15px;
+        border-radius: var(--radius);
+        margin-bottom: 15px;
+        position: relative;
+    }
+    
+    .add-spec {
+        background: var(--success);
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: var(--radius);
+        cursor: pointer;
+        margin-bottom: 15px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .remove-spec {
+        background: var(--danger);
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: var(--radius);
+        cursor: pointer;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+    }
+    
+    /* Table Styles */
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .products-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+    }
+    
+    .products-table th, 
+    .products-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .products-table th {
+        background: var(--light);
+        color: var(--secondary);
+        font-weight: 600;
+    }
+    
+    .products-table tr:hover {
+        background: rgba(52, 152, 219, 0.05);
+    }
+    
+    .product-image-small {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid #ddd;
+    }
+    
+    .product-image-small img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .status-active {
+        background: rgba(39, 174, 96, 0.2);
+        color: var(--success);
+    }
+    
+    .status-inactive {
+        background: rgba(231, 76, 60, 0.2);
+        color: var(--danger);
+    }
+    
+    .status-out-of-stock {
+        background: rgba(127, 140, 141, 0.2);
+        color: #7f8c8d;
+    }
+    
+    /* Message */
+    .message {
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .message i {
+        font-size: 1.2rem;
+    }
+    
+    .success {
+        background: rgba(39, 174, 96, 0.15);
+        color: var(--success);
+        border-left: 4px solid var(--success);
+    }
+    
+    .error {
+        background: rgba(231, 76, 60, 0.15);
+        color: var(--danger);
+        border-left: 4px solid var(--danger);
+    }
+    
+    .warning {
+        background: rgba(243, 156, 18, 0.15);
+        color: var(--warning);
+        border-left: 4px solid var(--warning);
+    }
+    
+    /* Modal */
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+    }
+    
+    .modal.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .modal-content {
+        background: white;
+        border-radius: var(--radius);
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transform: translateY(-50px);
+        transition: var(--transition);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .modal.active .modal-content {
+        transform: translateY(0);
+    }
+    
+    .modal-header {
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+    }
+    
+    .modal-title {
+        font-size: 1.5rem;
+        color: var(--secondary);
+        font-weight: 600;
+    }
+    
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--gray);
+        cursor: pointer;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .modal-footer {
+        padding: 15px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        position: sticky;
+        bottom: 0;
+        background: white;
+    }
+    
+    /* Perbaikan sistem halaman */
+    .page {
+        display: none;
+    }
+    
+    .page.active {
+        display: block;
+        animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Perbaikan form kategori */
+    .category-tag {
+        display: inline-block;
+        background: #e0e7ff;
+        color: #4f46e5;
+        padding: 4px 10px;
+        border-radius: 20px;
+        margin: 5px 5px 5px 0;
+        font-size: 0.9rem;
+    }
+    
+    .category-tag .remove-category {
+        margin-left: 5px;
+        cursor: pointer;
+        color: #ef4444;
+    }
+    
+    .input-group {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .input-group .form-control {
+        flex: 1;
+    }
+    
+    .input-group .btn {
+        flex-shrink: 0;
+    }
+    
+    .categories-container {
+        margin-top: 15px;
+    }
+    
+    /* Preview gambar */
+    .image-preview-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    
+    .image-preview {
+        width: 100px;
+        height: 100px;
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid #ddd;
+    }
+    
+    .image-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .image-preview-main {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* Tambahan CSS untuk gambar yang sudah ada */
+    .existing-images-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .existing-image-item {
+        position: relative;
+        display: inline-block;
+    }
+
+    .existing-image-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .existing-image-item button {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 2px 5px;
+        background: var(--danger);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        font-size: 0.7rem;
+    }
+
+    /* Sidebar overlay untuk mobile */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 99;
+    }
+    
+    .sidebar-open .sidebar-overlay {
+        display: block;
+    }
+    
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--dark);
+        cursor: pointer;
+    }
+
+    /* Loading indicator */
+    #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        display: none;
+    }
+
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top: 5px solid var(--primary);
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (min-width: 992px) {
+        .sidebar {
+            transform: translateX(0);
+        }
+        
+        .main-content {
+            margin-left: 250px;
+        }
+        
+        .menu-toggle {
+            display: none;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .sidebar {
+            width: 70px;
+        }
+        
+        .sidebar-header span,
+        .menu-item span {
+            display: none;
+        }
+        
+        .main-content {
+            margin-left: 70px;
+        }
+        
+        .card-body {
+            padding: 15px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .welcome-section h1 {
+            font-size: 2rem;
+        }
+        
+        .section-title h2 {
+            font-size: 1.8rem;
+        }
+        
+        .products-table {
+            min-width: 600px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .sidebar {
+            width: 280px;
+            transform: translateX(-100%);
+        }
+        
+        .sidebar.active {
+            transform: translateX(0);
+        }
+        
+        .main-content {
+            margin-left: 0;
+        }
+        
+        .menu-toggle {
+            display: block;
+        }
+        
+        .topbar {
+            padding: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .content {
+            padding: 15px;
+        }
+        
+        .image-preview {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .image-preview-main {
+            width: 120px;
+            height: 120px;
+        }
+        
+        .existing-image-item {
+            width: 70px;
+            height: 70px;
+        }
+        
+        .existing-image-item img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    /* =============== PERBAIKAN HALAMAN KASIR =============== */
+    #cashier-page .card {
+        overflow: hidden;
+    }
+
+    #cashier-page .flex-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    #cashier-page .flex-item {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    #cashier-page .search-header {
+        background-color: var(--light);
+        padding: 15px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #cashier-page .search-header h3 {
+        font-size: 1.2rem;
+        margin: 0;
+    }
+
+    #cashier-page .cart-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    #cashier-page .cart-items-container {
+        flex: 1;
+        overflow-y: auto;
+        max-height: 400px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        padding: 10px;
+    }
+
+    #cashier-page .cart-summary {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: auto;
+    }
+
+    #cashier-page .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+    }
+
+    #cashier-page .summary-row.total {
+        font-weight: bold;
+        font-size: 1.1rem;
+        border-top: 1px dashed #ccc;
+        margin-top: 5px;
+        padding-top: 12px;
+    }
+
+    #cashier-page .payment-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    #cashier-page .payment-group .form-group {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    #cashier-page #processPayment {
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1rem;
+    }
+
+    /* =============== PERBAIKAN DETAIL TRANSAKSI =============== */
+    #transactionDetailContent {
+        max-height: 70vh;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    #transactionDetailContent .transaction-info {
+        margin-bottom: 20px;
+    }
+
+    #transactionDetailContent .transaction-info p {
+        margin-bottom: 8px;
+        display: flex;
+    }
+
+    #transactionDetailContent .transaction-info strong {
+        min-width: 120px;
+        display: inline-block;
+    }
+
+    #transactionDetailContent .transaction-items {
+        margin: 20px 0;
+    }
+
+    #transactionDetailContent .items-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    #transactionDetailContent .items-table th {
+        background-color: #f8f9fa;
+        padding: 10px;
+        text-align: left;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    #transactionDetailContent .items-table td {
+        padding: 10px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    #transactionDetailContent .items-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    #transactionDetailContent .summary-table {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    #transactionDetailContent .summary-table td {
+        padding: 8px 0;
+    }
+
+    #transactionDetailContent .summary-table .total-row {
+        font-weight: bold;
+        border-top: 1px solid #dee2e6;
+        padding-top: 12px;
+    }
+
+    #transactionDetailContent .summary-table .value {
+        text-align: right;
+        font-weight: 500;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    /* Modal body scroll for small screens */
+    .modal-body {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    /* Table cashier responsive */
+    .products-table td {
+        word-break: break-word;
+        min-width: 80px;
+    }
+
+    /* ===== Optimasi Tampilan Desktop ===== */
+    @media (min-width: 992px) {
+        /* Hilangkan min-width besar di tabel */
+        .products-table {
+            min-width: unset;
+            table-layout: auto;
+            width: 100%;
+        }
+        .table-container {
+            overflow-x: hidden;
+        }
+        .products-table th,
+        .products-table td {
+            white-space: normal;
+            word-break: break-word;
+            padding: 12px;
+        }
+        /* Flex container kasir agar tidak tumpang tindih */
+        #cashier-page .flex-container {
+            flex-wrap: nowrap;
+            gap: 20px;
+        }
+        #cashier-page .flex-item {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        /* Modal di desktop */
+        .modal-content {
+            max-width: 80%;
+        }
+    }
+
+    /* =============== PERBAIKAN TAMBAHAN UNTUK KASIR =============== */
+    /* Layout responsif untuk halaman kasir */
+    #cashier-page .flex-container {
+        flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+        #cashier-page .flex-container {
+            flex-direction: row;
+        }
+    }
+
+    /* Perbaikan tampilan tabel pada kasir */
+    .cashier-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .cashier-table th, 
+    .cashier-table td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .cashier-table th {
+        background: var(--light);
+        color: var(--secondary);
+        font-weight: 600;
+    }
+
+    /* Tampilan tombol pada kasir */
+    .add-to-cart-btn {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    /* Perbaikan tampilan input kuantitas pada keranjang */
+    .cart-quantity-control {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .cart-quantity-control button {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: white;
+        cursor: pointer;
+    }
+
+    .cart-quantity-control input {
+        width: 40px;
+        text-align: center;
+        padding: 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    /* Perbaikan tampilan keranjang pada mobile */
+    @media (max-width: 768px) {
+        #cashier-page .cart-items-container {
+            max-height: 300px;
+        }
+        
+        .cashier-table th, 
+        .cashier-table td {
+            padding: 8px 5px;
+            font-size: 0.85rem;
+        }
+        
+        .cart-quantity-control button {
+            width: 25px;
+            height: 25px;
+            font-size: 0.8rem;
+        }
+        
+        .cart-quantity-control input {
+            width: 35px;
+        }
+    }
+
+    /* Perbaikan header pencarian produk */
+    #cashier-page .search-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    @media (max-width: 576px) {
+        #cashier-page .search-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        #cashier-page .search-header h3 {
+            margin-bottom: 10px;
+        }
+    }
+</style>
+</head>
+<body>
+<!-- Loading indicator -->
+<div id="loading">
+<div class="loader"></div>
+<p style="color: white; margin-top: 15px; font-size: 1.2rem;">Memuat...</p>
+</div>
+<!-- Session Expired Modal -->
+<div class="modal" id="sessionExpiredModal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title">Sesi Habis</h3>
+</div>
+<div class="modal-body">
+<p>Sesi Anda telah habis. Silakan login kembali.</p>
+</div>
+<div class="modal-footer">
+<button class="btn btn-primary" onclick="location.href='/login.html'">
+<i class="fas fa-sign-in-alt"></i> Login Kembali
+                </button>
+</div>
+</div>
+</div>
+<!-- Sidebar overlay untuk mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+<div class="sidebar-header">
+<h2>Menu</h2>
+</div>
+<div class="sidebar-menu">
+<div class="menu-item active" data-page="dashboard">
+<i class="fas fa-home"></i>
+<span>Dashboard</span>
+</div>
+<div class="menu-item" data-page="products">
+<i class="fas fa-box"></i>
+<span>Produk</span>
+</div>
+<div class="menu-item" data-page="messages">
+<i class="fas fa-envelope"></i>
+<span>Pesan</span>
+</div>
+<div class="menu-item" data-page="categories">
+<i class="fas fa-tags"></i>
+<span>Kategori</span>
+</div>
+<div class="menu-item" data-page="cashier">
+<i class="fas fa-cash-register"></i>
+<span>Kasir</span>
+</div>
+<div class="menu-item" data-page="sales">
+<i class="fas fa-chart-line"></i>
+<span>Penjualan</span>
+</div>
+<div class="menu-item" data-page="notes">
+<i class="fas fa-sticky-note"></i>
+<span>Catatan</span>
+</div>
+</div>
+<div class="logout-section">
+<div class="menu-item" id="logoutBtn">
+<i class="fas fa-sign-out-alt"></i>
+<span>Keluar</span>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content" id="mainContent">
+<!-- Topbar -->
+<div class="topbar">
+<button class="menu-toggle" id="menuToggle">
+<i class="fas fa-bars"></i>
+</button>
+<div class="page-title">
+<h2>Dashboard</h2>
+</div>
+<div class="user-info">
+<div class="user-avatar">A</div>
+<div>
+<div class="user-name">Admin TRIJAYA</div>
+<div class="user-role">Administrator</div>
+</div>
+</div>
+</div>
+<!-- Content -->
+<div class="content">
+<!-- Dashboard Page -->
+<div class="page active" id="dashboard-page">
+<div class="welcome-section">
+<i class="fas fa-store"></i>
+<h1>Selamat Datang di Admin Panel</h1>
+<p>Anda login sebagai Administrator TRIJAYA STELL. Gunakan panel ini untuk mengelola produk, melihat statistik, dan mengatur toko online Anda.</p>
+<div class="stats-container">
+<div class="stat-card">
+<i class="fas fa-box" style="color: #3498db;"></i>
+<div class="number" id="totalProducts">0</div>
+<div class="label">Total Produk</div>
+</div>
+<div class="stat-card">
+<i class="fas fa-envelope" style="color: #f39c12;"></i>
+<div class="number" id="totalMessages">0</div>
+<div class="label">Total Pesan</div>
+</div>
+<div class="stat-card">
+<i class="fas fa-shopping-cart" style="color: #27ae60;"></i>
+<div class="number" id="totalTransactions">0</div>
+<div class="label">Total Transaksi</div>
+</div>
+<div class="stat-card">
+<i class="fas fa-sticky-note" style="color: #9b59b6;"></i>
+<div class="number" id="totalNotes">0</div>
+<div class="label">Catatan</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Products Page -->
+<div class="page" id="products-page">
+<div class="card">
+<div class="card-header">
+<h2 class="card-title">Daftar Produk</h2>
+<button class="btn btn-add" id="addProductBtn">
+<i class="fas fa-plus"></i>
+</button>
+</div>
+<div class="card-body">
+<div class="message" id="message"></div>
+<div class="table-container">
+<table class="products-table">
+<thead>
+<tr>
+<th>Gambar</th>
+<th>Nama Produk</th>
+<th>Kategori</th>
+<th>Harga</th>
+<th>Stok</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="productsTableBody">
+<!-- Products will be loaded here -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Messages Page -->
+<div class="page" id="messages-page">
+<div class="card">
+<div class="card-header">
+<h2 class="card-title">Pesan Pelanggan</h2>
+</div>
+<div class="card-body">
+<div class="message" id="messagesNotification"></div>
+<div class="table-container">
+<table class="products-table">
+<thead>
+<tr>
+<th>Nama</th>
+<th>Email</th>
+<th>Telepon</th>
+<th>Pesan</th>
+<th>Tanggal</th>
+<th>Status</th>
+<th>Tandai</th>
+<th>Hapus</th>
+</tr>
+</thead>
+<tbody id="messagesTableBody">
+<!-- Pesan akan dimuat di sini -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Categories Page -->
+<div class="page" id="categories-page">
+<div class="card">
+<div class="card-header">
+<h2 class="card-title">Kelola Kategori</h2>
+</div>
+<div class="card-body">
+<div class="message" id="categoryMessage"></div>
+<div class="form-group">
+<label class="form-label">Tambah Kategori Baru</label>
+<div class="input-group">
+<input class="form-control" id="newCategory" placeholder="Nama kategori" type="text"/>
+<button class="btn btn-primary" id="addCategoryBtn">Tambah</button>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Kategori Tersedia</label>
+<div class="categories-container" id="categoriesContainer">
+<!-- Kategori akan dimuat di sini -->
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Kasir Page -->
+<div class="page" id="cashier-page">
+<div class="card">
+<div class="card-header">
+<h2 class="card-title">Kasir</h2>
+</div>
+<div class="card-body">
+<div class="message" id="cashierMessage"></div>
+<div class="flex-container">
+<div class="flex-item">
+<div class="card">
+<div class="search-header">
+<h3>Cari Produk</h3>
+<div style="width: 100%;">
+<input class="form-control" id="searchProduct" placeholder="Kode atau nama produk" type="text"/>
+</div>
+</div>
+<div class="card-body">
+<div class="table-container">
+<table class="cashier-table">
+<thead>
+<tr>
+<th>Gambar</th>
+<th>Nama</th>
+<th>Harga</th>
+<th>Stok</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="productSearchResults">
+<!-- Hasil pencarian produk -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-item">
+<div class="card cart-container">
+<div class="card-header">
+<h3>Keranjang</h3>
+</div>
+<div class="card-body">
+<div class="cart-items-container">
+<table class="cashier-table" id="cartTable">
+<thead>
+<tr>
+<th>Produk</th>
+<th class="text-center">Qty</th>
+<th class="text-right">Harga</th>
+<th class="text-right">Total</th>
+<th class="text-center">Aksi</th>
+</tr>
+</thead>
+<tbody id="cartItems">
+<!-- Item cart akan dimuat di sini -->
+</tbody>
+</table>
+</div>
+<div class="cart-summary">
+<div class="summary-row">
+<span>Total:</span>
+<span id="totalAmount">Rp 0</span>
+</div>
+<div class="payment-group">
+<div class="form-group">
+<label class="form-label">Bayar</label>
+<input class="form-control" id="payment" min="0" placeholder="Jumlah pembayaran" type="number"/>
+</div>
+<div class="form-group">
+<label class="form-label">Kembalian</label>
+<input class="form-control" id="change" placeholder="Kembalian" readonly="" type="text"/>
+</div>
+</div>
+<button class="btn btn-success" id="processPayment">
+<i class="fas fa-print"></i> Cetak Struk &amp; Simpan
+                                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Penjualan Page -->
+<div class="page" id="sales-page">
+<div class="card">
+<div class="card-header">
+<h2 class="card-title">Data Penjualan</h2>
+</div>
+<div class="card-body">
+<div class="message" id="salesMessage"></div>
+<div class="table-container">
+<table class="products-table">
+<thead>
+<tr>
+<th>ID Transaksi</th>
+<th>Tanggal</th>
+<th>Total</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody id="salesTable">
+<!-- Data penjualan akan dimuat di sini -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Catatan Page -->
+<div class="page" id="notes-page">
+<div class="card">
+<div class="card-header">
+<h2 class="card-title">Catatan</h2>
+<button class="btn btn-add" id="addNoteBtn">
+<i class="fas fa-plus"></i>
+</button>
+</div>
+<div class="card-body">
+<div class="message" id="notesMessage"></div>
+<div id="notesList">
+<!-- Daftar catatan akan muncul di sini -->
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Form Modal -->
+<div class="modal" id="productModal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title" id="modalTitle">Tambah Produk Baru</h3>
+<button class="modal-close" id="closeModal">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="modal-body">
+<form id="productForm">
+<input id="productId" type="hidden"/>
+<div class="form-group">
+<label class="form-label" for="name">Nama Produk *</label>
+<input class="form-control" id="name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label" for="price">Harga Jual (Rp) *</label>
+<input class="form-control" id="price" min="0" required="" type="number"/>
+</div>
+<div class="form-group">
+<label class="form-label" for="costPrice">Harga Pokok (Rp)</label>
+<input class="form-control" id="costPrice" min="0" type="number"/>
+</div>
+<div class="form-group">
+<label class="form-label" for="stock">Stok</label>
+<input class="form-control" id="stock" min="0" type="number"/>
+</div>
+<div class="form-group">
+<label class="form-label" for="category">Kategori *</label>
+<select class="form-control" id="category" required="">
+<option value="">Pilih Kategori</option>
+<!-- Kategori akan diisi oleh JavaScript -->
+</select>
+</div>
+<!-- Gambar Utama -->
+<div class="form-group">
+<label class="form-label" for="image">Gambar Utama *</label>
+<input accept="image/*" class="form-control" id="image" required="" type="file"/>
+<small class="text-muted">Format: JPG, PNG, GIF (Max 5MB)</small>
+<div class="image-preview-container">
+<div class="image-preview image-preview-main" id="imagePreview"></div>
+</div>
+</div>
+<!-- Gambar Lain -->
+<div class="form-group">
+<label class="form-label" for="images">Gambar Lain (bisa pilih banyak)</label>
+<input accept="image/*" class="form-control" id="images" multiple="" type="file"/>
+<small class="text-muted">Format: JPG, PNG, GIF (Max 5MB per gambar)</small>
+<div class="image-preview-container" id="imagesPreview"></div>
+<!-- Area untuk menampilkan gambar yang sudah ada -->
+<div class="form-label" style="margin-top: 15px;">Gambar yang Sudah Ada:</div>
+<div class="existing-images-container" id="existingImages"></div>
+</div>
+<div class="form-group">
+<label class="form-label" for="description">Deskripsi Produk</label>
+<textarea class="form-control" id="description"></textarea>
+</div>
+<div class="form-group">
+<label class="form-label">Spesifikasi</label>
+<div id="specsContainer">
+<div class="specs-group">
+<label class="form-label">Nama Spesifikasi</label>
+<input class="form-control spec-key" type="text"/>
+<label class="form-label">Nilai Spesifikasi</label>
+<input class="form-control spec-value" type="text"/>
+<button class="remove-spec" type="button"><i class="fas fa-trash"></i></button>
+</div>
+</div>
+<button class="add-spec" id="addSpecBtn" type="button">
+<i class="fas fa-plus"></i> Tambah Spesifikasi
+                        </button>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" id="cancelBtn">Batal</button>
+<button class="btn btn-primary" id="saveProductBtn">
+<i class="fas fa-save"></i> Simpan
+                </button>
+</div>
+</div>
+</div>
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="deleteModal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title">Konfirmasi Penghapusan</h3>
+<button class="modal-close" id="closeDeleteModal">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="modal-body">
+<p>Apakah Anda yakin ingin menghapus produk ini? Tindakan ini tidak dapat dibatalkan.</p>
+<p><strong id="productToDelete">Nama Produk</strong></p>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" id="cancelDelete">Batal</button>
+<button class="btn btn-danger" id="confirmDelete">
+<i class="fas fa-trash"></i> Hapus Produk
+                </button>
+</div>
+</div>
+</div>
+<!-- Transaction Detail Modal -->
+<div class="modal" id="transactionDetailModal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title">Detail Transaksi</h3>
+<button class="modal-close" id="closeTransactionModal">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="modal-body">
+<div id="transactionDetailContent"></div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-primary" id="printReceiptBtn">
+<i class="fas fa-print"></i> Cetak Ulang Struk
+                </button>
+</div>
+</div>
+</div>
+<!-- Note Form Modal -->
+<div class="modal" id="noteModal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 class="modal-title" id="noteModalTitle">Tambah Catatan Baru</h3>
+<button class="modal-close" id="closeNoteModal">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="modal-body">
+<form id="noteForm">
+<input id="noteId" type="hidden"/>
+<div class="form-group">
+<label class="form-label">Judul *</label>
+<input class="form-control" id="noteTitle" required="" type="text"/>
+</div>
+<div class="form-group">
+<label class="form-label">Isi Catatan *</label>
+<textarea class="form-control" id="noteContent" required="" rows="5"></textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" id="cancelNoteBtn">Batal</button>
+<button class="btn btn-primary" id="saveNoteBtn">
+<i class="fas fa-save"></i> Simpan
+                </button>
+</div>
+</div>
+</div>
+<script>
+    // DOM Elements
+    const dashboardPage = document.getElementById('dashboard-page');
+    const productsPage = document.getElementById('products-page');
+    const messagesPage = document.getElementById('messages-page');
+    const categoriesPage = document.getElementById('categories-page');
+    const cashierPage = document.getElementById('cashier-page');
+    const salesPage = document.getElementById('sales-page');
+    const notesPage = document.getElementById('notes-page');
+    const productsTableBody = document.getElementById('productsTableBody');
+    const messagesTableBody = document.getElementById('messagesTableBody');
+    const productModal = document.getElementById('productModal');
+    const deleteModal = document.getElementById('deleteModal');
+    const sessionExpiredModal = document.getElementById('sessionExpiredModal');
+    const transactionDetailModal = document.getElementById('transactionDetailModal');
+    const noteModal = document.getElementById('noteModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const productForm = document.getElementById('productForm');
+    const addProductBtn = document.getElementById('addProductBtn');
+    const saveProductBtn = document.getElementById('saveProductBtn');
+    const messageDiv = document.getElementById('message');
+    const messagesNotification = document.getElementById('messagesNotification');
+    const menuItems = document.querySelectorAll('.menu-item');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const addCategoryBtn = document.getElementById('addCategoryBtn');
+    const categoriesContainer = document.getElementById('categoriesContainer');
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const sidebar = document.getElementById('sidebar');
+    const loadingIndicator = document.getElementById('loading');
+    
+    // State
+    let products = [];
+    let categories = [];
+    let messages = [];
+    let transactions = [];
+    let notes = [];
+    let currentProductId = null;
+    let productToDelete = null;
+    let removedImages = []; 
+    let cart = []; 
+    let currentNoteId = null;
+
+    // Format number to Indonesian currency format
+    function formatNumber(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+    
+    // Tampilkan pesan
+    function showMessage(elementId, text, type) {
+        const messageDiv = document.getElementById(elementId);
+        messageDiv.textContent = text;
+        messageDiv.className = `message ${type}`;
+        messageDiv.style.display = 'flex';
+        
+        setTimeout(() => {
+            messageDiv.style.display = 'none';
+        }, 5000);
+    }
+
+    function showLoading(show) {
+        if (show) {
+            loadingIndicator.style.display = 'flex';
+        } else {
+            loadingIndicator.style.display = 'none';
+        }
+    }
+    
+    // Add spec field
+    function addSpecField() {
+        const specsContainer = document.getElementById('specsContainer');
+        const specGroup = document.createElement('div');
+        specGroup.className = 'specs-group';
+        specGroup.innerHTML = `
+            <label class="form-label">Nama Spesifikasi</label>
+            <input type="text" class="form-control spec-key">
+            <label class="form-label">Nilai Spesifikasi</label>
+            <input type="text" class="form-control spec-value">
+            <button type="button" class="remove-spec"><i class="fas fa-trash"></i></button>
+        `;
+        specsContainer.appendChild(specGroup);
+        
+        // Add event to remove button
+        const removeBtn = specGroup.querySelector('.remove-spec');
+        removeBtn.addEventListener('click', function() {
+            specsContainer.removeChild(specGroup);
+        });
+    }
+    
+    // Preview image
+    function previewImage(input, previewId) {
+        const preview = document.getElementById(previewId);
+        preview.innerHTML = '';
+        
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                preview.appendChild(img);
+            }
+            
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    // Preview multiple images
+    function previewMultipleImages(input, previewId) {
+        const preview = document.getElementById(previewId);
+        preview.innerHTML = '';
+        
+        if (input.files && input.files.length > 0) {
+            for (let i = 0; i < input.files.length; i++) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'image-preview';
+                    
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    
+                    imgContainer.appendChild(img);
+                    preview.appendChild(imgContainer);
+                }
+                
+                reader.readAsDataURL(input.files[i]);
+            }
+        }
+    }
+    
+    // Fungsi untuk menampilkan gambar yang sudah ada pada produk saat edit
+    function renderExistingImages(images, mainImage) {
+        const existingImagesContainer = document.getElementById('existingImages');
+        existingImagesContainer.innerHTML = '';
+
+        images.forEach(imgSrc => {
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'existing-image-item';
+            
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = 'Gambar Produk';
+            
+            imgContainer.appendChild(img);
+            
+            // Tombol hapus untuk semua gambar kecuali gambar utama
+            if (imgSrc !== mainImage) {
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.title = 'Hapus gambar';
+                
+                removeBtn.addEventListener('click', () => {
+                    // Hapus gambar dari tampilan
+                    imgContainer.remove();
+                    
+                    // Tambahkan ke daftar gambar yang dihapus
+                    removedImages.push(imgSrc);
+                    
+                    // Tampilkan pesan sukses
+                    showMessage('message', 'Gambar berhasil dihapus', 'success');
+                });
+                
+                imgContainer.appendChild(removeBtn);
+            }
+            
+            existingImagesContainer.appendChild(imgContainer);
+        });
+    }
+
+    // Load categories from server
+    async function loadCategories() {
+        showLoading(true);
+        try {
+            const response = await fetch('/api/categories');
+            if (!response.ok) throw new Error('Gagal memuat kategori');
+            
+            categories = await response.json();
+            renderCategories();
+            updateCategoryDropdown();
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('categoryMessage', 'Gagal memuat kategori: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Render categories to UI
+    function renderCategories() {
+        categoriesContainer.innerHTML = '';
+        
+        if (categories.length === 0) {
+            categoriesContainer.innerHTML = '<p>Belum ada kategori tersedia</p>';
+            return;
+        }
+        
+        categories.forEach(category => {
+            const tag = document.createElement('div');
+            tag.className = 'category-tag';
+            tag.innerHTML = `
+                ${category}
+                <span class="remove-category" data-category="${category}">
+                    <i class="fas fa-times"></i>
+                </span>
+            `;
+            categoriesContainer.appendChild(tag);
+        });
+        
+        // Add event listeners to remove buttons
+        document.querySelectorAll('.remove-category').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                removeCategory(category);
+            });
+        });
+    }
+    
+    // Update category dropdown in product form
+    function updateCategoryDropdown() {
+        const categorySelect = document.getElementById('category');
+        categorySelect.innerHTML = '<option value="">Pilih Kategori</option>';
+        
+        categories.forEach(category => {
+            const option = document.createElement('option');
+            option.value = category;
+            option.textContent = category;
+            categorySelect.appendChild(option);
+        });
+    }
+    
+    // Add new category
+    async function addCategory() {
+        const newCategoryInput = document.getElementById('newCategory');
+        const newCategory = newCategoryInput.value.trim();
+        
+        if (!newCategory) {
+            showMessage('categoryMessage', 'Nama kategori tidak boleh kosong', 'error');
+            return;
+        }
+        
+        if (categories.includes(newCategory)) {
+            showMessage('categoryMessage', 'Kategori sudah ada', 'error');
+            return;
+        }
+        
+        showLoading(true);
+        try {
+            // Simpan ke state
+            categories.push(newCategory);
+            renderCategories();
+            updateCategoryDropdown();
+            
+            newCategoryInput.value = '';
+            showMessage('categoryMessage', 'Kategori berhasil ditambahkan', 'success');
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('categoryMessage', 'Gagal menambahkan kategori: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Remove category
+    async function removeCategory(category) {
+        if (!confirm(`Hapus kategori "${category}"? Produk dalam kategori ini akan tetap ada tetapi kategorinya akan diubah menjadi "Lainnya".`)) {
+            return;
+        }
+        
+        showLoading(true);
+        try {
+            // Hapus dari state
+            const index = categories.indexOf(category);
+            if (index > -1) {
+                categories.splice(index, 1);
+            }
+            
+            // Update produk yang menggunakan kategori ini
+            const productsToUpdate = products.filter(p => p.category === category);
+            if (productsToUpdate.length > 0) {
+                for (const product of productsToUpdate) {
+                    product.category = "Lainnya";
+                    await fetch(`/api/products/${product.id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(product)
+                    });
+                }
+                
+                // Reload products
+                await loadProducts();
+            }
+            
+            renderCategories();
+            updateCategoryDropdown();
+            showMessage('categoryMessage', `Kategori "${category}" berhasil dihapus`, 'success');
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('categoryMessage', 'Gagal menghapus kategori: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Load products from server
+    async function loadProducts() {
+        showLoading(true);
+        try {
+            const response = await fetch('/api/products');
+            if (response.status === 401) {
+                // Session expired
+                sessionExpiredModal.classList.add('active');
+                return;
+            }
+            
+            if (!response.ok) throw new Error('Gagal memuat produk');
+            
+            products = await response.json();
+            renderProducts();
+            
+            // Update total products in dashboard
+            document.getElementById('totalProducts').textContent = products.length;
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('message', 'Gagal memuat produk: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Render products to table
+    function renderProducts() {
+        productsTableBody.innerHTML = '';
+        
+        if (products.length === 0) {
+            productsTableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px;">
+                        Tidak ada produk tersedia. Silakan tambahkan produk baru.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+        
+        products.forEach(product => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>
+                    <img src="${product.image}" alt="${product.name}" class="product-image-small" onerror="this.src='https://via.placeholder.com/60?text=No+Image'">
+                </td>
+                <td>${product.name}</td>
+                <td>${product.category}</td>
+                <td>Rp ${formatNumber(product.price)}</td>
+                <td>${product.stock}</td>
+                <td>
+                    <span class="status-badge ${product.stock > 0 ? 'status-active' : 'status-out-of-stock'}">
+                        ${product.stock > 0 ? 'Aktif' : 'Habis'}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-primary btn-sm edit-btn" data-id="${product.id}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-danger btn-sm delete-btn" data-id="${product.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            productsTableBody.appendChild(tr);
+        });
+        
+        // Add event listeners to edit buttons
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productId = this.dataset.id;
+                editProduct(productId);
+            });
+        });
+        
+        // Add event listeners to delete buttons
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productId = this.dataset.id;
+                confirmDelete(productId);
+            });
+        });
+    }
+    
+    // Open modal for adding new product
+    function openAddProductModal() {
+        currentProductId = null;
+        modalTitle.textContent = 'Tambah Produk Baru';
+        productForm.reset();
+        removedImages = [];
+        
+        // Clear previews
+        document.getElementById('imagePreview').innerHTML = '';
+        document.getElementById('imagesPreview').innerHTML = '';
+        document.getElementById('existingImages').innerHTML = '';
+        
+        // Reset specs
+        document.getElementById('specsContainer').innerHTML = `
+            <div class="specs-group">
+                <label class="form-label">Nama Spesifikasi</label>
+                <input type="text" class="form-control spec-key">
+                <label class="form-label">Nilai Spesifikasi</label>
+                <input type="text" class="form-control spec-value">
+                <button type="button" class="remove-spec"><i class="fas fa-trash"></i></button>
+            </div>
+        `;
+        
+        // Add event to remove button
+        const firstSpecGroup = document.querySelector('.specs-group');
+        const removeBtn = firstSpecGroup.querySelector('.remove-spec');
+        removeBtn.addEventListener('click', function() {
+            document.getElementById('specsContainer').removeChild(firstSpecGroup);
+        });
+        
+        // Add event listeners for image previews
+        document.getElementById('image').addEventListener('change', function() {
+            previewImage(this, 'imagePreview');
+        });
+        
+        document.getElementById('images').addEventListener('change', function() {
+            previewMultipleImages(this, 'imagesPreview');
+        });
+        
+        productModal.classList.add('active');
+    }
+    
+    // Edit existing product
+    function editProduct(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        currentProductId = productId;
+        modalTitle.textContent = 'Edit Produk';
+        removedImages = [];
+        
+        // Fill form with product data
+        document.getElementById('productId').value = product.id;
+        document.getElementById('name').value = product.name;
+        document.getElementById('price').value = product.price;
+        document.getElementById('costPrice').value = product.costPrice || '';
+        document.getElementById('stock').value = product.stock || '';
+        document.getElementById('category').value = product.category;
+        document.getElementById('description').value = product.description || '';
+        
+        // Display existing images
+        const imagePreview = document.getElementById('imagePreview');
+        imagePreview.innerHTML = '';
+        
+        if (product.image) {
+            const img = document.createElement('img');
+            img.src = product.image;
+            imagePreview.appendChild(img);
+        }
+        
+        const imagesPreview = document.getElementById('imagesPreview');
+        imagesPreview.innerHTML = '';
+        
+        // Tampilkan gambar yang sudah ada
+        if (product.images && product.images.length > 0) {
+            renderExistingImages(product.images, product.image);
+        } else {
+            document.getElementById('existingImages').innerHTML = '';
+        }
+        
+        // Add specs
+        const specsContainer = document.getElementById('specsContainer');
+        specsContainer.innerHTML = '';
+        
+        if (product.specs && Object.keys(product.specs).length > 0) {
+            for (const [key, value] of Object.entries(product.specs)) {
+                const specGroup = document.createElement('div');
+                specGroup.className = 'specs-group';
+                specGroup.innerHTML = `
+                    <label class="form-label">Nama Spesifikasi</label>
+                    <input type="text" class="form-control spec-key" value="${key}">
+                    <label class="form-label">Nilai Spesifikasi</label>
+                    <input type="text" class="form-control spec-value" value="${value}">
+                    <button type="button" class="remove-spec"><i class="fas fa-trash"></i></button>
+                `;
+                specsContainer.appendChild(specGroup);
+                
+                // Add event to remove button
+                const removeBtn = specGroup.querySelector('.remove-spec');
+                removeBtn.addEventListener('click', function() {
+                    specsContainer.removeChild(specGroup);
+                });
+            }
+        } else {
+            // Add one empty spec group
+            const specGroup = document.createElement('div');
+            specGroup.className = 'specs-group';
+            specGroup.innerHTML = `
+                <label class="form-label">Nama Spesifikasi</label>
+                <input type="text" class="form-control spec-key">
+                <label class="form-label">Nilai Spesifikasi</label>
+                <input type="text" class="form-control spec-value">
+                <button type="button" class="remove-spec"><i class="fas fa-trash"></i></button>
+            `;
+            specsContainer.appendChild(specGroup);
+            
+            // Add event to remove button
+            const removeBtn = specGroup.querySelector('.remove-spec');
+            removeBtn.addEventListener('click', function() {
+                specsContainer.removeChild(specGroup);
+            });
+        }
+        
+        // Add event listeners for image previews
+        document.getElementById('image').addEventListener('change', function() {
+            previewImage(this, 'imagePreview');
+        });
+        
+        document.getElementById('images').addEventListener('change', function() {
+            previewMultipleImages(this, 'imagesPreview');
+        });
+        
+        productModal.classList.add('active');
+    }
+    
+    // Save product (add or update)
+    async function saveProduct() {
+        // Validasi form sebelum menyimpan
+        const name = document.getElementById('name').value.trim();
+        const price = document.getElementById('price').value;
+        const category = document.getElementById('category').value;
+        const image = document.getElementById('image').files[0];
+        
+        if (!name || !price || !category) {
+            showMessage('message', 'Harap isi semua field yang wajib diisi', 'error');
+            return;
+        }
+        
+        if (parseFloat(price) <= 0) {
+            showMessage('message', 'Harga harus lebih besar dari 0', 'error');
+            return;
+        }
+        
+        if (!currentProductId && !image) {
+            showMessage('message', 'Gambar utama wajib diunggah', 'error');
+            return;
+        }
+        
+        showLoading(true);
+        
+        // Get form data
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('price', price);
+        formData.append('costPrice', document.getElementById('costPrice').value);
+        formData.append('stock', document.getElementById('stock').value);
+        formData.append('category', category);
+        formData.append('description', document.getElementById('description').value);
+        
+        // Get specs
+        const specGroups = document.querySelectorAll('.specs-group');
+        const specs = {};
+        
+        specGroups.forEach(group => {
+            const key = group.querySelector('.spec-key').value;
+            const value = group.querySelector('.spec-value').value;
+            if (key && value) {
+                specs[key] = value;
+            }
+        });
+        
+        formData.append('specs', JSON.stringify(specs));
+        
+        // Handle removed images
+        if (removedImages.length > 0) {
+            formData.append('removedImages', JSON.stringify(removedImages));
+        }
+        
+        // Handle image files
+        const imageInput = document.getElementById('image');
+        if (imageInput.files[0]) {
+            formData.append('image', imageInput.files[0]);
+        }
+        
+        const imagesInput = document.getElementById('images');
+        if (imagesInput.files.length > 0) {
+            for (let i = 0; i < imagesInput.files.length; i++) {
+                formData.append('images', imagesInput.files[i]);
+            }
+        }
+        
+        try {
+            let url = '/api/products';
+            let method = 'POST';
+            
+            if (currentProductId) {
+                url = `/api/products/${currentProductId}`;
+                method = 'PUT';
+                formData.append('id', currentProductId);
+            }
+            
+            const response = await fetch(url, {
+                method: method,
+                body: formData
+            });
+            
+            if (response.status === 401) {
+                sessionExpiredModal.classList.add('active');
+                return;
+            }
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Gagal menyimpan produk');
+            }
+            
+            const result = await response.json();
+            
+            // Close modal
+            productModal.classList.remove('active');
+            
+            // Show success message
+            showMessage('message', 'Produk berhasil disimpan!', 'success');
+            
+            // Reload products
+            await loadProducts();
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('message', 'Terjadi kesalahan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Confirm product deletion
+    function confirmDelete(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        productToDelete = productId;
+        document.getElementById('productToDelete').textContent = product.name;
+        deleteModal.classList.add('active');
+    }
+    
+    // Delete product
+    async function deleteProduct() {
+        if (!productToDelete) return;
+        
+        showLoading(true);
+        try {
+            const response = await fetch(`/api/products/${productToDelete}`, {
+                method: 'DELETE'
+            });
+            
+            if (response.status === 401) {
+                sessionExpiredModal.classList.add('active');
+                return;
+            }
+            
+            if (!response.ok) {
+                throw new Error('Gagal menghapus produk');
+            }
+            
+            // Close modal
+            deleteModal.classList.remove('active');
+            
+            // Show success message
+            showMessage('message', 'Produk berhasil dihapus!', 'success');
+            
+            // Reload products
+            await loadProducts();
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('message', 'Terjadi kesalahan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Load messages from server
+    async function loadMessages() {
+      showLoading(true);
+      try {
+        const response = await fetch('/api/messages');
+        if (response.status === 401) {
+          sessionExpiredModal.classList.add('active');
+          return;
+        }
+    
+        if (!response.ok) {
+          throw new Error('Gagal memuat pesan');
+        }
+
+        // Pastikan kita langsung mendapatkan array messages
+        messages = await response.json();
+    
+        renderMessages();
+    
+    // Update total messages in dashboard
+    document.getElementById('totalMessages').textContent = messages.length;
+  } catch (error) {
+    console.error('Error:', error);
+    showMessage('messagesNotification', 'Gagal memuat pesan: ' + error.message, 'error');
+  } finally {
+    showLoading(false);
+  }
+}
+    // Render messages to table
+    function renderMessages() {
+        messagesTableBody.innerHTML = '';
+        
+        if (!messages || messages.length === 0) {
+            messagesTableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px;">
+                        Belum ada pesan
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+        
+        messages.forEach(msg => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${msg.name}</td>
+                <td>${msg.email}</td>
+                <td>${msg.phone || '-'}</td>
+                <td>${msg.message}</td>
+                <td>${new Date(msg.createdAt).toLocaleString()}</td>
+                <td>
+                    <span class="status-badge ${msg.read ? 'status-active' : 'status-inactive'}">
+                        ${msg.read ? 'Dibaca' : 'Belum dibaca'}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-primary btn-sm mark-read-btn" data-id="${msg._id}">
+                        <i class="fas fa-check"></i> Tandai
+                    </button>
+                </td>
+                <td>
+                    <button class="btn btn-danger btn-sm delete-message-btn" data-id="${msg._id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            messagesTableBody.appendChild(tr);
+        });
+        
+        // Add event listeners to mark as read buttons
+        document.querySelectorAll('.mark-read-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const messageId = this.dataset.id;
+                markMessageAsRead(messageId);
+            });
+        });
+        
+        // Add event listeners to delete message buttons
+        document.querySelectorAll('.delete-message-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const messageId = this.dataset.id;
+                deleteMessage(messageId);
+            });
+        });
+    }
+    
+    // Mark message as read
+    async function markMessageAsRead(messageId) {
+        showLoading(true);
+        try {
+            const response = await fetch(`/api/messages/${messageId}/read`, {
+                method: 'PUT'
+            });
+            
+            if (response.status === 401) {
+                sessionExpiredModal.classList.add('active');
+                return;
+            }
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Gagal memperbarui status pesan');
+            }
+            
+            // Reload messages
+            await loadMessages();
+            
+            // Show success message
+            showMessage('messagesNotification', 'Pesan berhasil ditandai sebagai dibaca', 'success');
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('messagesNotification', 'Gagal memperbarui status pesan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Delete message
+    async function deleteMessage(messageId) {
+        if (!confirm('Apakah Anda yakin ingin menghapus pesan ini?')) {
+            return;
+        }
+        
+        showLoading(true);
+        try {
+            const response = await fetch(`/api/messages/${messageId}`, {
+                method: 'DELETE'
+            });
+            
+            if (response.status === 401) {
+                sessionExpiredModal.classList.add('active');
+                return;
+            }
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Gagal menghapus pesan');
+            }
+            
+            // Show success message
+            showMessage('messagesNotification', 'Pesan berhasil dihapus', 'success');
+            
+            // Reload messages
+            await loadMessages();
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('messagesNotification', 'Gagal menghapus pesan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Load products for cashier
+    async function loadProductsForCashier() {
+        showLoading(true);
+        try {
+            const response = await fetch('/api/products');
+            if (!response.ok) throw new Error('Gagal memuat produk');
+            
+            products = await response.json();
+            renderProductSearchResults(products);
+        } catch (error) {
+            showMessage('cashierMessage', 'Gagal memuat produk: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Render product search results
+    function renderProductSearchResults(products) {
+        const resultsContainer = document.getElementById('productSearchResults');
+        resultsContainer.innerHTML = '';
+        
+        products.forEach(product => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>
+                    <img src="${product.image}" alt="${product.name}" 
+                         style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;"
+                         onerror="this.src='https://via.placeholder.com/50?text=No+Image'">
+                </td>
+                <td>${product.name}</td>
+                <td>Rp ${formatNumber(product.price)}</td>
+                <td>${product.stock || '0'}</td>
+                <td>
+                    <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="${product.id}">
+                        <i class="fas fa-plus"></i> Tambah
+                    </button>
+                </td>
+            `;
+            resultsContainer.appendChild(tr);
+        });
+        
+        // Add event listeners to add to cart buttons
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productId = this.dataset.id;
+                addToCart(productId);
+            });
+        });
+    }
+
+    // Add product to cart
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        // Cek stok
+        if (product.stock < 1) {
+            showMessage('cashierMessage', 'Stok produk habis!', 'error');
+            return;
+        }
+
+        // Check if product already in cart
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: 1
+            });
+        }
+        
+        renderCart();
+        calculateTotal();
+    }
+
+    // Render cart
+    function renderCart() {
+        const cartItems = document.getElementById('cartItems');
+        cartItems.innerHTML = '';
+        
+        cart.forEach((item, index) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${item.name}</td>
+                <td class="text-center">
+                    <div class="cart-quantity-control">
+                        <button class="minus-btn" type="button" data-index="${index}">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="number" class="cart-quantity" 
+                               value="${item.quantity}" min="1" data-index="${index}">
+                        <button class="plus-btn" type="button" data-index="${index}">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </td>
+                <td class="text-right">Rp ${formatNumber(item.price)}</td>
+                <td class="text-right">Rp ${formatNumber(item.price * item.quantity)}</td>
+                <td class="text-center">
+                    <button class="btn btn-danger btn-sm remove-cart-item" data-index="${index}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            cartItems.appendChild(tr);
+        });
+        
+        // Event listeners untuk tombol + dan -
+        document.querySelectorAll('.plus-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const index = parseInt(this.dataset.index);
+                cart[index].quantity++;
+                renderCart();
+                calculateTotal();
+            });
+        });
+        
+        document.querySelectorAll('.minus-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const index = parseInt(this.dataset.index);
+                if (cart[index].quantity > 1) {
+                    cart[index].quantity--;
+                    renderCart();
+                    calculateTotal();
+                }
+            });
+        });
+        
+        // Event listeners untuk perubahan input kuantitas
+        document.querySelectorAll('.cart-quantity').forEach(input => {
+            input.addEventListener('change', function() {
+                const index = parseInt(this.dataset.index);
+                let newQuantity = parseInt(this.value) || 1;
+                const productId = cart[index].id;
+                const product = products.find(p => p.id === productId);
+                
+                // Validasi stok
+                if (product && newQuantity > product.stock) {
+                    showMessage('cashierMessage', `Stok hanya ${product.stock}`, 'error');
+                    this.value = product.stock;
+                    newQuantity = product.stock;
+                }
+
+                cart[index].quantity = newQuantity;
+                renderCart();
+                calculateTotal();
+            });
+        });
+        
+        // Event listeners untuk hapus item
+        document.querySelectorAll('.remove-cart-item').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const index = parseInt(this.dataset.index);
+                cart.splice(index, 1);
+                renderCart();
+                calculateTotal();
+            });
+        });
+    }
+
+    // Calculate total amount
+    function calculateTotal() {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        document.getElementById('totalAmount').textContent = `Rp ${formatNumber(total)}`;
+        
+        // Calculate change
+        const payment = parseFloat(document.getElementById('payment').value) || 0;
+        calculateChange(total, payment);
+    }
+
+    // Calculate change
+    function calculateChange(total, payment) {
+        const change = payment - total;
+        document.getElementById('change').value = change >= 0 ? `Rp ${formatNumber(change)}` : 'Pembayaran kurang';
+    }
+
+    // Process payment
+    async function processPayment() {
+        const payment = parseFloat(document.getElementById('payment').value) || 0;
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        
+        if (cart.length === 0) {
+            showMessage('cashierMessage', 'Keranjang belanja kosong', 'error');
+            return;
+        }
+        
+        if (payment < total) {
+            showMessage('cashierMessage', 'Pembayaran kurang', 'error');
+            return;
+        }
+        
+        showLoading(true);
+        try {
+            const transaction = {
+                items: cart.map(item => ({
+                    productId: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity
+                })),
+                total: total,
+                payment: payment,
+                change: payment - total
+            };
+            
+            const response = await fetch('/api/transactions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(transaction)
+            });
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Gagal menyimpan transaksi');
+            }
+            
+            const result = await response.json();
+            
+            // Reset cart
+            cart = [];
+            renderCart();
+            document.getElementById('payment').value = '';
+            calculateTotal();
+            
+            // Print receipt
+            printReceipt(result);
+            
+            showMessage('cashierMessage', 'Transaksi berhasil disimpan', 'success');
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('cashierMessage', 'Gagal menyimpan transaksi: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Print receipt
+    function printReceipt(transaction) {
+        const receiptContent = `
+            <div style="text-align: center; font-family: Arial, sans-serif; max-width: 300px; margin: 0 auto;">
+                <h2>TRIJAYA STELL</h2>
+                <p>${new Date(transaction.date).toLocaleString()}</p>
+                <p>ID: ${transaction.id}</p>
+                <hr>
+                <table width="100%">
+                    ${transaction.items.map(item => `
+                        <tr>
+                            <td>${item.name}</td>
+                            <td>${item.quantity} x</td>
+                            <td align="right">Rp ${formatNumber(item.price)}</td>
+                        </tr>
+                    `).join('')}
+                </table>
+                <hr>
+                <table width="100%">
+                    <tr>
+                        <td>Total:</td>
+                        <td align="right">Rp ${formatNumber(transaction.total)}</td>
+                    </tr>
+                    <tr>
+                        <td>Bayar:</td>
+                        <td align="right">Rp ${formatNumber(transaction.payment)}</td>
+                    </tr>
+                    <tr>
+                        <td>Kembali:</td>
+                        <td align="right">Rp ${formatNumber(transaction.change)}</td>
+                    </tr>
+                </table>
+                <hr>
+                <p>Terima kasih telah berbelanja</p>
+            </div>
+        `;
+        
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <html>
+                <head>
+                    <title>Struk #${transaction.id}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; }
+                        table { width: 100%; border-collapse: collapse; }
+                        td { padding: 4px; }
+                        hr { border: 0; border-top: 1px dashed #ccc; margin: 10px 0; }
+                    </style>
+                </head>
+                <body onload="window.print();">
+                    ${receiptContent}
+                </body>
+            </html>
+        `);
+        printWindow.document.close();
+    }
+
+    // Load sales data
+    async function loadSales() {
+        showLoading(true);
+        try {
+            const response = await fetch('/api/transactions');
+            if (!response.ok) throw new Error('Gagal memuat data penjualan');
+            
+            transactions = await response.json();
+            renderSales();
+            
+            // Update total transactions in dashboard
+            document.getElementById('totalTransactions').textContent = transactions.length;
+        } catch (error) {
+            showMessage('salesMessage', 'Gagal memuat data penjualan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Render sales data
+    function renderSales() {
+        const salesTable = document.getElementById('salesTable');
+        salesTable.innerHTML = '';
+        
+        transactions.forEach(transaction => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${transaction.id}</td>
+                <td>${new Date(transaction.date).toLocaleString()}</td>
+                <td>Rp ${formatNumber(transaction.total)}</td>
+                <td>
+                    <button class="btn btn-primary btn-sm view-detail-btn" data-id="${transaction.id}">
+                        <i class="fas fa-eye"></i> Lihat
+                    </button>
+                </td>
+            `;
+            salesTable.appendChild(tr);
+        });
+        
+        // Add event listeners to view detail buttons
+        document.querySelectorAll('.view-detail-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const transactionId = this.dataset.id;
+                viewTransactionDetail(transactionId);
+            });
+        });
+    }
+
+    // View transaction detail
+    async function viewTransactionDetail(transactionId) {
+        showLoading(true);
+        try {
+            const response = await fetch('/api/transactions');
+            if (!response.ok) throw new Error('Gagal memuat data penjualan');
+            
+            const transactions = await response.json();
+            const transaction = transactions.find(t => t.id === transactionId);
+            
+            if (!transaction) {
+                showMessage('salesMessage', 'Transaksi tidak ditemukan', 'error');
+                return;
+            }
+            
+            const detailContent = document.getElementById('transactionDetailContent');
+            detailContent.innerHTML = `
+                <div class="transaction-info">
+                    <p><strong>ID Transaksi:</strong> ${transaction.id}</p>
+                    <p><strong>Tanggal:</strong> ${new Date(transaction.date).toLocaleString()}</p>
+                </div>
+                
+                <div class="transaction-items">
+                    <h4>Item Pembelian:</h4>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th class="text-center">Qty</th>
+                                <th class="text-right">Harga</th>
+                                <th class="text-right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${transaction.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td class="text-center">${item.quantity}</td>
+                                    <td class="text-right">Rp ${formatNumber(item.price)}</td>
+                                    <td class="text-right">Rp ${formatNumber(item.price * item.quantity)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="transaction-summary">
+                    <table class="summary-table">
+                        <tr class="total-row">
+                            <td>Total:</td>
+                            <td class="value">Rp ${formatNumber(transaction.total)}</td>
+                        </tr>
+                        <tr>
+                            <td>Bayar:</td>
+                            <td class="value">Rp ${formatNumber(transaction.payment)}</td>
+                        </tr>
+                        <tr>
+                            <td>Kembali:</td>
+                            <td class="value">Rp ${formatNumber(transaction.change)}</td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+            
+            // Set transaction ID for reprint button
+            document.getElementById('printReceiptBtn').dataset.id = transactionId;
+            transactionDetailModal.classList.add('active');
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('salesMessage', 'Gagal memuat detail transaksi: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Reprint receipt
+    function reprintReceipt(transactionId) {
+        const transaction = transactions.find(t => t.id === transactionId);
+        if (transaction) {
+            printReceipt(transaction);
+            transactionDetailModal.classList.remove('active');
+        }
+    }
+
+    // Load notes
+    async function loadNotes() {
+        showLoading(true);
+        try {
+            const response = await fetch('/api/notes');
+            if (!response.ok) throw new Error('Gagal memuat catatan');
+            
+            notes = await response.json();
+            renderNotes();
+            
+            // Update total notes in dashboard
+            document.getElementById('totalNotes').textContent = notes.length;
+        } catch (error) {
+            showMessage('notesMessage', 'Gagal memuat catatan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Render notes
+    function renderNotes() {
+        const notesList = document.getElementById('notesList');
+        notesList.innerHTML = '';
+        
+        if (notes.length === 0) {
+            notesList.innerHTML = '<p>Belum ada catatan</p>';
+            return;
+        }
+        
+        notes.forEach(note => {
+            const noteEl = document.createElement('div');
+            noteEl.className = 'card';
+            noteEl.style.marginBottom = '15px';
+            noteEl.innerHTML = `
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>${note.title}</h3>
+                    <div>
+                        <button class="btn btn-primary btn-sm edit-note-btn" data-id="${note.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm delete-note-btn" data-id="${note.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>${note.content.replace(/\n/g, '<br>')}</p>
+                    <small>${new Date(note.date).toLocaleString()}</small>
+                </div>
+            `;
+            notesList.appendChild(noteEl);
+        });
+        
+        // Add event listeners to edit buttons
+        document.querySelectorAll('.edit-note-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const noteId = this.dataset.id;
+                editNote(noteId);
+            });
+        });
+        
+        // Add event listeners to delete buttons
+        document.querySelectorAll('.delete-note-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const noteId = this.dataset.id;
+                deleteNote(noteId);
+            });
+        });
+    }
+
+    // Open note modal for editing
+    function editNote(noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        
+        currentNoteId = noteId;
+        document.getElementById('noteModalTitle').textContent = 'Edit Catatan';
+        document.getElementById('noteTitle').value = note.title;
+        document.getElementById('noteContent').value = note.content;
+        
+        noteModal.classList.add('active');
+    }
+
+    // Save note
+    async function saveNote() {
+        const title = document.getElementById('noteTitle').value.trim();
+        const content = document.getElementById('noteContent').value.trim();
+        
+        if (!title || !content) {
+            showMessage('notesMessage', 'Judul dan konten harus diisi', 'error');
+            return;
+        }
+        
+        showLoading(true);
+        try {
+            const noteData = { title, content };
+            let url = '/api/notes';
+            let method = 'POST';
+            
+            if (currentNoteId) {
+                url = `/api/notes/${currentNoteId}`;
+                method = 'PUT';
+            }
+            
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(noteData)
+            });
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Gagal menyimpan catatan');
+            }
+            
+            noteModal.classList.remove('active');
+            await loadNotes();
+            showMessage('notesMessage', 'Catatan berhasil disimpan', 'success');
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('notesMessage', 'Gagal menyimpan catatan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // Delete note
+    async function deleteNote(noteId) {
+        if (!confirm('Apakah Anda yakin ingin menghapus catatan ini?')) {
+            return;
+        }
+        
+        showLoading(true);
+        try {
+            const response = await fetch(`/api/notes/${noteId}`, {
+                method: 'DELETE'
+            });
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Gagal menghapus catatan');
+            }
+            
+            await loadNotes();
+            showMessage('notesMessage', 'Catatan berhasil dihapus', 'success');
+        } catch (error) {
+            console.error('Error:', error);
+            showMessage('notesMessage', 'Gagal menghapus catatan: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Navigation
+    async function navigateTo(page) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(pageEl => {
+            pageEl.classList.remove('active');
+        });
+        
+        // Show selected page
+        document.getElementById(`${page}-page`).classList.add('active');
+        
+        // Update page title
+        document.querySelector('.page-title h2').textContent = 
+            page === 'dashboard' ? 'Dashboard' : 
+            page === 'products' ? 'Produk' : 
+            page === 'messages' ? 'Pesan' : 
+            page === 'categories' ? 'Kategori' : 
+            page === 'cashier' ? 'Kasir' : 
+            page === 'sales' ? 'Penjualan' : 
+            page === 'notes' ? 'Catatan' : 'Admin Panel';
+        
+        // Update active menu
+        menuItems.forEach(item => {
+            if (item.dataset.page === page) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+        
+        // Load data if needed
+        if (page === 'products') {
+            await loadProducts();
+        } else if (page === 'categories') {
+            await loadCategories();
+        } else if (page === 'messages') {
+            await loadMessages();
+        } else if (page === 'cashier') {
+            await loadProductsForCashier();
+        } else if (page === 'sales') {
+            await loadSales();
+        } else if (page === 'notes') {
+            await loadNotes();
+        } else if (page === 'dashboard') {
+            await loadProducts(); // Untuk update total produk
+            await loadMessages(); // Untuk update total pesan
+            await loadSales(); // Untuk update total transaksi
+            await loadNotes(); // Untuk update total catatan
+        }
+    }
+    
+    // Logout function
+    async function logout() {
+        showLoading(true);
+        try {
+            const response = await fetch('/api/logout', {
+                method: 'POST'
+            });
+            
+            if (response.ok) {
+                window.location.href = '/login.html';
+            } else {
+                throw new Error('Gagal logout');
+            }
+        } catch (error) {
+            console.error('Logout failed:', error);
+            showMessage('general', 'Gagal logout: ' + error.message, 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // Check session periodically
+    async function checkSession() {
+        try {
+            const response = await fetch('/api/products');
+            if (response.status === 401) {
+                sessionExpiredModal.classList.add('active');
+            }
+        } catch (error) {
+            console.error('Session check failed:', error);
+        }
+    }
+    
+    // Toggle sidebar on mobile
+    function toggleSidebar() {
+        sidebar.classList.toggle('active');
+        document.body.classList.toggle('sidebar-open');
+    }
+    
+    // Event Listeners
+    menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const page = this.dataset.page;
+            navigateTo(page);
+            if (window.innerWidth <= 992) {
+                toggleSidebar();
+            }
+        });
+    });
+    
+    addProductBtn.addEventListener('click', openAddProductModal);
+    document.getElementById('addSpecBtn').addEventListener('click', addSpecField);
+    saveProductBtn.addEventListener('click', saveProduct);
+    
+    document.getElementById('closeModal').addEventListener('click', () => {
+        productModal.classList.remove('active');
+    });
+    
+    document.getElementById('cancelBtn').addEventListener('click', () => {
+        productModal.classList.remove('active');
+    });
+    
+    document.getElementById('closeDeleteModal').addEventListener('click', () => {
+        deleteModal.classList.remove('active');
+    });
+    
+    document.getElementById('cancelDelete').addEventListener('click', () => {
+        deleteModal.classList.remove('active');
+    });
+    
+    document.getElementById('confirmDelete').addEventListener('click', deleteProduct);
+    
+    logoutBtn.addEventListener('click', logout);
+    addCategoryBtn.addEventListener('click', addCategory);
+    
+    menuToggle.addEventListener('click', toggleSidebar);
+    sidebarOverlay.addEventListener('click', toggleSidebar);
+
+    // Cashier events
+    document.getElementById('searchProduct').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const filteredProducts = products.filter(product => 
+            product.name.toLowerCase().includes(searchTerm) || 
+            (product.id && product.id.toLowerCase().includes(searchTerm))
+        );
+        renderProductSearchResults(filteredProducts);
+    });
+
+    document.getElementById('payment').addEventListener('input', function() {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const payment = parseFloat(this.value) || 0;
+        calculateChange(total, payment);
+    });
+
+    document.getElementById('processPayment').addEventListener('click', processPayment);
+
+    // Transaction detail events
+    document.getElementById('closeTransactionModal').addEventListener('click', () => {
+        transactionDetailModal.classList.remove('active');
+    });
+
+    document.getElementById('printReceiptBtn').addEventListener('click', function() {
+        const transactionId = this.dataset.id;
+        reprintReceipt(transactionId);
+    });
+
+    // Notes events
+    document.getElementById('addNoteBtn').addEventListener('click', () => {
+        currentNoteId = null;
+        document.getElementById('noteModalTitle').textContent = 'Tambah Catatan Baru';
+        document.getElementById('noteForm').reset();
+        noteModal.classList.add('active');
+    });
+
+    document.getElementById('closeNoteModal').addEventListener('click', () => {
+        noteModal.classList.remove('active');
+    });
+
+    document.getElementById('cancelNoteBtn').addEventListener('click', () => {
+        noteModal.classList.remove('active');
+    });
+
+    document.getElementById('saveNoteBtn').addEventListener('click', saveNote);
+    
+    // Initialize
+    window.addEventListener('DOMContentLoaded', async () => {
+        // Load initial data
+        await loadProducts();
+        await loadCategories();
+        await loadMessages();
+        await loadSales();
+        await loadNotes();
+        
+        // Set dashboard as default page
+        navigateTo('dashboard');
+        
+        // Start session checker
+        setInterval(checkSession, 300000); // Check every 5 minutes
+        
+        // Add event for image upload in product form
+        document.getElementById('image').addEventListener('change', function() {
+            previewImage(this, 'imagePreview');
+        });
+        
+        document.getElementById('images').addEventListener('change', function() {
+            previewMultipleImages(this, 'imagesPreview');
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - TRIJAYA STELL</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💳</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #0b7dda;
+            --primary-light: #90CAF9;
+            --secondary: #03A9F4;
+            --accent: #FF5722;
+            --white: #ffffff;
+            --light: #f8f9fa;
+            --gray: #e9ecef;
+            --dark: #212529;
+            --darker: #1a1e21;
+            --success: #28a745;
+            --warning: #ffc107;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            gap: 8px;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: width 0.4s ease;
+        }
+
+        .btn:hover::after {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .btn-whatsapp:hover {
+            background: linear-gradient(135deg, #128C7E, #25D366);
+        }
+
+        .btn-back {
+            background: var(--gray);
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
+        }
+
+        /* ========== HEADER STYLES ========== */
+        header {
+            background: var(--gradient);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--white);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        .hamburger {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            transition: inherit;
+        }
+
+        .hamburger::before {
+            top: -8px;
+        }
+        
+        .hamburger::after {
+            top: 8px;
+        }
+        
+        .menu-toggle.active .hamburger {
+            background: transparent;
+        }
+        
+        .menu-toggle.active .hamburger::before {
+            transform: rotate(45deg);
+            top: 0;
+        }
+        
+        .menu-toggle.active .hamburger::after {
+            transform: rotate(-45deg);
+            top: 0;
+        }
+        
+        /* ========== PAYMENT PAGE STYLES ========== */
+        #payment {
+            background: var(--white);
+        }
+
+        .payment-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .payment-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .payment-summary {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #eee;
+        }
+
+        .payment-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .payment-item:last-child {
+            border-bottom: none;
+        }
+
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px solid var(--primary);
+        }
+
+        .payment-form {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .payment-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .payment-method.active {
+            border-color: var(--primary);
+            background: rgba(33, 150, 243, 0.1);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        .payment-method i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .payment-method span {
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .cart-icon {
+            position: relative;
+            color: var(--white);
+            font-size: 1.4rem;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* ========== FOOTER ========== */
+        footer {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--white);
+            padding: 80px 0 30px;
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(33, 150, 243, 0.2), transparent 70%);
+            z-index: 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+        }
+
+        .footer-map {
+            margin-top: 20px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 200px;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            position: relative;
+        }
+
+        .footer-map::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(33, 150, 243, 0.2), transparent);
+        }
+        
+        .footer-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(33, 150, 243, 0.1), transparent);
+            pointer-events: none;
+            transition: var(--transition);
+            opacity: 0.7;
+        }
+        
+        .footer-map:hover .map-overlay {
+            opacity: 0;
+        }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 15px 0;
+                position: relative;
+            }
+
+            .logo {
+                order: 1;
+                flex: 1;
+            }
+
+            .menu-toggle {
+                order: 2;
+                display: block;
+                position: relative;
+                z-index: 1001;
+            }
+
+            .nav-links {
+                order: 4;
+                width: 100%;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background: var(--primary-dark);
+                padding: 20px;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+                z-index: 1000;
+                box-shadow: var(--shadow);
+                transform: translateY(-20px);
+                opacity: 0;
+                transition: all 0.4s ease;
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                display: flex;
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            /* Overlay untuk menutup menu */
+            .menu-overlay {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+            }
+            
+            .nav-open .menu-overlay {
+                display: block;
+            }
+            
+            .nav-open {
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay untuk menu mobile -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-wifi"></i>
+                    <span>TRIJAYA STELL</span>
+                </a>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <div class="hamburger"></div>
+                </div>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="index.html#products">Produk</a></li>
+                    <li><a href="index.html#about">Tentang Kami</a></li>
+                    <li><a href="index.html#contact">Kontak</a></li>
+                    <li><a href="index.html#terms">Syarat & Ketentuan</a></li>
+                </ul>
+
+                <div class="cart-icon" id="cartIcon" onclick="window.location.href='index.html#cart'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Halaman Pembayaran -->
+    <section class="section" id="payment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pembayaran</h2>
+                <p>Lengkapi informasi di bawah ini untuk menyelesaikan pembayaran</p>
+            </div>
+            
+            <button class="btn btn-back" onclick="window.history.back()">
+                <i class="fas fa-arrow-left"></i> Kembali ke Keranjang
+            </button>
+            
+            <div class="payment-container">
+                <div class="payment-content">
+                    <div class="payment-summary">
+                        <h3>Ringkasan Pesanan</h3>
+                        <div class="payment-items" id="paymentItems">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                        <div class="payment-total">
+                            <span>Total Pembayaran:</span>
+                            <span id="paymentTotal">Rp0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-form">
+                        <h3>Informasi Pembayaran</h3>
+                        
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="paymentName" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="paymentEmail" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Nomor Telepon</label>
+                            <input type="tel" id="paymentPhone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Alamat Pengiriman</label>
+                            <textarea id="paymentAddress" class="form-control" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Metode Pembayaran</label>
+                            <div class="payment-methods">
+                                <div class="payment-method" data-method="transfer">
+                                    <i class="fas fa-university"></i>
+                                    <span>Transfer Bank</span>
+                                </div>
+                                <div class="payment-method" data-method="cod">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>COD</span>
+                                </div>
+                                <div class="payment-method" data-method="e-wallet">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>E-Wallet</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selectedMethod" value="">
+                        </div>
+                        
+                        <button class="btn btn-whatsapp btn-submit" onclick="processPayment()">
+                            <i class="fab fa-whatsapp"></i> Konfirmasi Pembayaran via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TRIJAYA STELL</h3>
+                    <p>Solusi lengkap perlengkapan WIFI dan internet dengan kualitas terbaik dan harga kompetitif.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Tautan Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+                        <li><a href="index.html#products"><i class="fas fa-chevron-right"></i> Produk</a></li>
+                        <li><a href="index.html#about"><i class="fas fa-chevron-right"></i> Tentang Kami</a></li>
+                        <li><a href="index.html#contact"><i class="fas fa-chevron-right"></i> Kontak</a></li>
+                        <li><a href="index.html#terms"><i class="fas fa-chevron-right"></i> Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Alamat Toko</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Mendongan, Siraman, Kec. Kesamben, Kabupaten Blitar, Jawa Timur 66191</p>
+                    <p><i class="fab fa-whatsapp"></i> +62 857-3323-4856 (Toko)</p>
+                    <p><i class="fab fa-whatsapp"></i> +62 896-2150-0500 (Kantor)</p>
+                    <p><i class="fas fa-envelope"></i> trijaya@gmail.com</p>
+                    
+                    <div class="footer-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3949.5546257586348!2d112.3328836!3d-8.1467387!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7895d5fa850d31%3A0x978b229bff73721a!2sACDC%20CCTV%20and%20NETWORK!5e0!3m2!1sid!2sid!4v1753254408990!5m2!1sid!2sid"
+                            allowfullscreen="" 
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Lokasi Toko TRIJAYA STELL"
+                        ></iframe>
+                        <div class="map-overlay">
+                            <i class="fas fa-map-marked-alt fa-3x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 TRIJAYA STELL. Hak Cipta Dilindungi. | Jl. Mendongan, Siraman, Kec. Kesamben, Kabupaten Blitar, Jawa Timur</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== KERANJANG BELANJA FUNGSIONALITAS ==========
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // Update keranjang icon
+        function updateCartIcon() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Initialize cart
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCartIcon();
+            renderPaymentItems();
+            initMobileMenu();
+            initPaymentMethods();
+        });
+        
+        // Render payment items
+        function renderPaymentItems() {
+            const container = document.getElementById('paymentItems');
+            let itemsHtml = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemsHtml += `
+                    <div class="payment-item">
+                        <div>${item.name} (${item.quantity}x)</div>
+                        <div>Rp${formatNumber(itemTotal)}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = itemsHtml;
+            document.getElementById('paymentTotal').textContent = `Rp${formatNumber(total)}`;
+        }
+        
+        // Process payment
+        function processPayment() {
+            const name = document.getElementById('paymentName').value.trim();
+            const email = document.getElementById('paymentEmail').value.trim();
+            const phone = document.getElementById('paymentPhone').value.trim();
+            const address = document.getElementById('paymentAddress').value.trim();
+            const method = document.getElementById('selectedMethod').value;
+            
+            // Simple validation
+            if (!name || !email || !phone || !address || !method) {
+                alert('Harap lengkapi semua informasi pembayaran!');
+                return;
+            }
+            
+            // Build WhatsApp message
+            let message = `Halo TRIJAYA STELL, saya telah melakukan pembayaran dengan detail berikut:\n\n`;
+            message += `*Nama:* ${name}\n`;
+            message += `*Email:* ${email}\n`;
+            message += `*Telepon:* ${phone}\n`;
+            message += `*Alamat:* ${address}\n`;
+            message += `*Metode Pembayaran:* ${method}\n\n`;
+            message += `*Detail Pesanan:*\n`;
+            
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `- ${item.name} (${item.quantity}x): Rp${formatNumber(itemTotal)}\n`;
+            });
+            
+            message += `\n*Total Pembayaran:* Rp${formatNumber(total)}\n\n`;
+            message += `Saya telah melakukan pembayaran. Mohon konfirmasi.`;
+            
+            // Encode message
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/6285733234856?text=${encodedMessage}`, '_blank');
+            
+            // Clear cart
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartIcon();
+            
+            // Redirect to home
+            setTimeout(() => {
+                window.location.href = 'index.html';
+                alert('Pembayaran berhasil diproses! Tim kami akan segera menghubungi Anda.');
+            }, 1000);
+        }
+        
+        // Format number to Indonesian currency format
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        
+        // Set selected payment method
+        function initPaymentMethods() {
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', () => {
+                    document.querySelectorAll('.payment-method').forEach(m => {
+                        m.classList.remove('active');
+                    });
+                    method.classList.add('active');
+                    document.getElementById('selectedMethod').value = method.dataset.method;
+                });
+            });
+        }
+        
+        // Mobile menu functionality
+        function initMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            menuToggle.addEventListener('click', toggleMenu);
+            menuOverlay.addEventListener('click', closeMenu);
+            
+            function toggleMenu() {
+                const isOpen = navLinks.classList.contains('active');
+                if (isOpen) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            }
+            
+            function openMenu() {
+                navLinks.classList.add('active');
+                menuToggle.classList.add('active');
+                menuOverlay.style.display = 'block';
+                document.body.classList.add('nav-open');
+            }
+            
+            function closeMenu() {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+                menuOverlay.style.display = 'none';
+                document.body.classList.remove('nav-open');
+            }
+        }
+    </script>
+</body>
+</html>
